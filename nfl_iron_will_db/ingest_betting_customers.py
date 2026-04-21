@@ -1,28 +1,33 @@
 #INGEST INTO "iwdm.public.bet_customer":
+import os
+import pyodbc
+import psycopg2
+import pandas as pd
+
 dmconn.close()
 
 #Connect to ironwill RDB:
-conn = pyodbc.connect('DRIVER={' + SECRETS_USU_DRIVER + '};'
-                      'Server=' + SECRETS_USU_SERVER + ';'
-                      'Database=' + SECRETS_USU_DB + ';'
-                      'UID=' + SECRETS_USU_UID + ';'
-                      'PWD=' + SECRETS_USU_PWD + ';'
+conn = pyodbc.connect('DRIVER={' + os.environ["USU_DRIVER"] + '};'
+                      'Server=' + os.environ["USU_SERVER"] + ';'
+                      'Database=' + os.environ["USU_DB"] + ';'
+                      'UID=' + os.environ["USU_UID"] + ';'
+                      'PWD=' + os.environ["USU_PWD"] + ';'
                       'Trusted_Connection=no;')
 
 df = pd.read_sql('''SELECT *
-                    FROM customer_table;''',conn)
+                    FROM customer_table;''', conn)
 conn.close()
 
 df['customer_name'] = df['customer_name'].str.replace('\'', '')
-df[['customer_fname','customer_lname']] = df['customer_name'].str.split(pat= ' ',n=1, expand=True)
+df[['customer_fname', 'customer_lname']] = df['customer_name'].str.split(pat=' ', n=1, expand=True)
 
 #Reconnect to iwdm DM:
 dmconn = psycopg2.connect(
-    database= SECRETS_IWDM_DB, 
-    user= SECRETS_IWDM_USER, 
-    password= SECRETS_IWDM_PASSWORD,
-    host= SECRETS_IWDM_HOST, 
-    port= SECRETS_IWDM_PORT
+    database=os.environ["IWDM_DB"],
+    user=os.environ["IWDM_USER"],
+    password=os.environ["IWDM_PASSWORD"],
+    host=os.environ["IWDM_HOST"],
+    port=os.environ["IWDM_PORT"],
 )
 cursor = dmconn.cursor()
 

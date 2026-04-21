@@ -1,17 +1,18 @@
+import os
 import boto3
 import pandas as pd
 import psycopg2
 
-key_id='secrets.s3.cfbdata.id'
-secret_key='secrets.s3.cfbdata.sk'
-region='secrets.s3.cfbdata.region'
+key_id = os.environ["AWS_ACCESS_KEY_ID"]
+secret_key = os.environ["AWS_SECRET_ACCESS_KEY"]
+region = os.environ["AWS_REGION"]
 
 
 #CREATE AWS S3 CONNECTION (Use 'Resource')
 s3 = boto3.resource(
     's3',
-    aws_access_key_id= SECRETS_KEY_ID,
-    aws_secret_access_key= SECRETS_KEY,
+    aws_access_key_id=key_id,
+    aws_secret_access_key=secret_key,
     region_name=region)
 
 client = boto3.client('s3')
@@ -27,11 +28,11 @@ for bucket in s3.buckets.all():
     
 #CONNECT TO POSTGRES DB 'cfbdata'
 conn = psycopg2.connect(
-    database="secrets.cfbdata,db", 
-    user='secrets.cfbdata.user', 
-    password='secrets.cfbdata.password', 
-    host='secrets.cfbdata.host', 
-    port= '5432')
+    database=os.environ["CFBDATA_DB"],
+    user=os.environ["CFBDATA_USER"],
+    password=os.environ["CFBDATA_PASSWORD"],
+    host=os.environ["CFBDATA_HOST"],
+    port='5432')
   
 cursor = conn.cursor()
 

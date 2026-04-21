@@ -1,15 +1,16 @@
+import os
 import requests
 import pandas as pd
 from requests.auth import HTTPBasicAuth
 
 
 # JIRA CREDENTIALS, STORED
-main_jira_domain = SECRETS_DOMAIN_1
-main_username = SECRETS_DOMAIN_1_USER
-main_api_token = SECRETS_DOMAIN_1_TOKEN
-alt_jira_domain = SECRETS_DOMAIN_2
-alt_username = SECRETS_DOMAIN_2_USER
-alt_api_token = SECRETS_DOMAIN_2_TOKEN
+main_jira_domain = os.environ["JIRA_DOMAIN_PRIMARY"]
+main_username = os.environ["JIRA_USERNAME_PRIMARY"]
+main_api_token = os.environ["JIRA_API_TOKEN_PRIMARY"]
+alt_jira_domain = os.environ["JIRA_DOMAIN_SECONDARY"]
+alt_username = os.environ["JIRA_USERNAME_SECONDARY"]
+alt_api_token = os.environ["JIRA_API_TOKEN_SECONDARY"]
 
 
 class JiraIssuesService:

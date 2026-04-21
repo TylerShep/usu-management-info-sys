@@ -1,10 +1,11 @@
+import os
 import requests
 import json
 
-flex_login = SECRETS_FLEX_LOGIN
-flex_pass = SECRETS_FLEX_PASSWORD
-twilio_workspace_id = SECRETS_TWILIO_OBJECT_ID
-twilio_object_id = SECRETS_TWILIO_WORKSPACE
+flex_login = os.environ["FLEX_LOGIN"]
+flex_pass = os.environ["FLEX_PASSWORD"]
+twilio_workspace_id = os.environ["TWILIO_WORKSPACE_ID"]
+twilio_object_id = os.environ["TWILIO_OBJECT_ID"]
 
 
 def prep_downloaded_format_to_csv(data):

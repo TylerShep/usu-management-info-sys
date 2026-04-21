@@ -138,7 +138,7 @@ def CreateData(ticker):
     times_series_function = "TIME_SERIES_DAILY_ADJUSTED"
     time_interval = "365"
     output_size = "compact"
-    api_key = SECRETS_ALPHA_ADVANTAGE_API_KEY
+    api_key = os.environ["ALPHA_VANTAGE_API_KEY"]
     adj_key = "5. adjusted close"
     time_key = "Time Series (Daily)"
     
@@ -164,7 +164,7 @@ def AppendData(ticker):
     times_series_function = "TIME_SERIES_DAILY_ADJUSTED"
     time_interval = "7"
     output_size = "compact"
-    api_key = "REDACTED_ALPHA_VANTAGE_API_KEY"
+    api_key = os.environ["ALPHA_VANTAGE_API_KEY"]
     adj_key = "5. adjusted close"
     time_key = "Time Series (Daily)"
     

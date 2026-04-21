@@ -1,9 +1,13 @@
 #ADD 'bet_results' and 'iw_commissions' COLUMNS AND DATA FOR "placed_bet" TABLE:
-conn = pyodbc.connect('DRIVER={' + SECRETS_USU_DRIVER + '};'
-                      'Server=' + SECRETS_USU_SERVER + ';'
-                      'Database=' + SECRETS_USU_DB + ';'
-                      'UID=' + SECRETS_USU_UID + ';'
-                      'PWD=' + SECRETS_USU_PWD + ';'
+import os
+import pyodbc
+import pandas as pd
+
+conn = pyodbc.connect('DRIVER={' + os.environ["USU_DRIVER"] + '};'
+                      'Server=' + os.environ["USU_SERVER"] + ';'
+                      'Database=' + os.environ["USU_DB"] + ';'
+                      'UID=' + os.environ["USU_UID"] + ';'
+                      'PWD=' + os.environ["USU_PWD"] + ';'
                       'Trusted_Connection=no;')
 
 cursor = dmconn.cursor()
